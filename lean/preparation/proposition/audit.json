@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Coincident or collinear vertices are excluded. The convex hull includes its edges and vertices.",
+      "clause": "triangle-domain",
+      "conclusion": "The sample claim holds for every filled triangle, including all vertex orderings.",
+      "definitions": "Complex coordinates identify the plane with a two-dimensional real affine space. The real convex hull of the three vertices is the filled triangle.",
+      "dependencies": "Mathlib affine collinearity over ℝ and the real convex hull give the triangle domain.",
+      "hypotheses": "Noncollinearity of the three vertices is exactly nondegeneracy of their triangle.",
+      "nonvacuity": "The three points 0, 1 and I form a nondegenerate filled right triangle.",
+      "quantifiers": "Every triple of complex vertices satisfying real noncollinearity is covered.",
+      "scope_and_credit": "This is the triangle specialization of Bose, Miraftab and Tuttle's §8 question. Translating the template to put the origin inside preserves the copy family and edge vectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes n = 2, for which there is exactly one unordered pair.",
+      "clause": "one-sample",
+      "conclusion": "All pair witnesses and both genericity conditions concern the same range of p.",
+      "definitions": "The range of the injective map from Fin n gives a set of exactly n distinct complex points.",
+      "dependencies": "Fin n, Function.Injective and Set.range represent the finite sample without repeated points.",
+      "hypotheses": "The size bound guarantees that at least one unordered pair of distinct points exists.",
+      "nonvacuity": "The shallow-parabola construction has a different real coordinate for every index.",
+      "quantifiers": "For every natural n at least two, one sample is chosen before the universal quantifiers over indices.",
+      "scope_and_credit": "The finite sample quantifier makes explicit the worst-case additional-point guarantee in the triangle specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The triple condition is vacuous at size two, when only the pair and edge conditions apply.",
+      "clause": "noncollinear-triples",
+      "conclusion": "No three distinct sample points lie on a common real line.",
+      "definitions": "Collinear ℝ tests membership of the three complex points in one real affine line.",
+      "dependencies": "The target uses the real affine-space structure of the complex plane for its collinearity predicate.",
+      "hypotheses": "The inequalities on i, j and k select triples of distinct sample points by injectivity.",
+      "nonvacuity": "Three different real abscissas on a parabola of positive curvature give three noncollinear sample points.",
+      "quantifiers": "Every triple of pairwise distinct indices must have noncollinear image points.",
+      "scope_and_credit": "This condition makes the general-position setting of §1 explicit and is satisfied by the fixed TrureTuring construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real scalars include zero, which is already excluded by injectivity. The vector test includes vertical edges.",
+      "clause": "original-edge-directions",
+      "conclusion": "The secant of each pair is parallel to none of the original triangle's three edges.",
+      "definitions": "The side directions are represented by y − x, z − y and x − z. Real scalar multiples encode parallelism with either sign.",
+      "dependencies": "The test uses subtraction in ℂ, its ℝ-scalar action and finite set membership.",
+      "hypotheses": "Noncollinearity gives nonzero side vectors. Sample injectivity gives nonzero secants.",
+      "nonvacuity": "The proof makes all secant slopes strictly positive and sufficiently small to avoid the finite list of edge directions.",
+      "quantifiers": "Every distinct indexed pair avoids every real multiple of each of the three original side vectors.",
+      "scope_and_credit": "The original edge restriction appears explicitly in Theorem 15 of the fixed preprint and is retained in this specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity and half-turn are allowed. Positive scale yields an invertible transformation.",
+      "clause": "direct-similarities",
+      "conclusion": "The witnesses range over exactly the positive dilations, rotations and translations of the template.",
+      "definitions": "Mathlib rotation turn is multiplication by a unit complex number. Together with the positive real scale and offset it gives a direct similarity.",
+      "dependencies": "Mathlib.Analysis.Complex.Isometry provides rotation by the unit circle. Real scalar multiplication supplies uniform scaling.",
+      "hypotheses": "The scale is strictly positive. Circle restricts the rotational factor to have norm one.",
+      "nonvacuity": "The identity rotation, scale one and offset zero give the original triangle as one allowed copy.",
+      "quantifiers": "After choosing a distinct pair, the copy may use its own scale, rotation and offset.",
+      "scope_and_credit": "Allowing every planar rotation implements the extension raised by the three authors in §8 of the fixed preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Endpoints on the boundary count as contained. Equality also excludes any other sample point on that boundary.",
+      "clause": "exact-pair-intersection",
+      "conclusion": "The copy contains both endpoints and excludes every other sample point. This realizes zero additional points and makes zero the sharp universal guarantee.",
+      "definitions": "The image of the real convex hull is the entire transformed filled triangle. Its intersection with the sample range is compared to a two-element set.",
+      "dependencies": "Set.image, Set.range, set intersection and the two-point set express both inclusion of the pair and exclusion of other points.",
+      "hypotheses": "Both indices lie in the chosen sample and are distinct. The witness comes from the allowed direct similarity family.",
+      "nonvacuity": "In the construction the copy lies between the endpoints' vertical lines and above their secant, which isolates the pair on the shallow parabola.",
+      "quantifiers": "The exact set equality is required for the witness of every distinct pair in the chosen sample.",
+      "scope_and_credit": "Theorem 15 supplies the containment context. The later pinned TrureTuring declaration proves the exact pair conclusion for arbitrary rotations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3a697b31600f8e4ea60dc7a3b0d953234e73bfa622cb79a005e13f484b7366b7",
+  "repository": "lean4human/L4H-20261209-044726-1E8F-BoseMiraftabTuttleTriangleArbitraryRotation",
+  "reviewer_operation": "site-review-GcYzaVOflodQEmr1yVPijr4UY-CIc7rNUct4hYD9TEk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed title page, Theorem 15 and §8 identify the authors, date and triangle extension. The registered manuscript makes the finite triangle question precise. The anchored clauses cover its shape, sample size and quantifier order, both sample genericity conditions, the allowed similarities and the exact intersection. A copy containing a pair always contains at least zero additional sample points. The one sample with an isolating copy for every pair attains zero in the worst case at every size.",
+  "source_digest": "1f736dab61709fae717befc1c327b44baa74053f1a12d7a91e2ea8ca81b5109e",
+  "target_id": "proposition"
+}

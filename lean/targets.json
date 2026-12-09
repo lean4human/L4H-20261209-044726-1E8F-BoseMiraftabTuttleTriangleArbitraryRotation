@@ -24,6 +24,30 @@
           "value": "本题确定固定三角形可取任意朝向时，最坏情形中选取一个点对所能保证包含的额外样本点数。"
         }
       },
+      "review": {
+        "boundary_cases": "Size two is included, with one unordered pair and a vacuous triple condition. The real convex hull is closed, so all sample points on the boundary participate in the intersection.",
+        "correspondence": {
+          "conclusion": "For every triangle and allowed sample size there is one sample, and each distinct pair in that sample has an allowed copy whose intersection with the sample consists of exactly the two points.",
+          "correspondence": "The range of an injective Fin n map gives exactly n points. Real affine collinearity tests the distinct triples and exclusion of all real multiples removes parallel secants. A unit complex multiplier represents every planar rotation, and equality of sets implements exact containment over the filled hull.",
+          "definitions": "A filled triangle is the real convex hull of three noncollinear vertices. A copy is obtained by positive uniform scaling, a planar rotation and a translation.",
+          "hypotheses": "The manuscript makes the triangle specialization explicit. It requires at least two sample points, no collinear triple and no secant parallel to an edge of the original triangle, as in the edge-direction hypothesis of Theorem 15.",
+          "reviewer": "site-review-GcYzaVOflodQEmr1yVPijr4UY-CIc7rNUct4hYD9TEk",
+          "scope": "The explicit finite proposition specifies the triangle case of the qualitative direction in §8. The final paragraph separately raises convex-position and bichromatic variants. The cited Lean theorem settles the registered triangle case.",
+          "source_statement": "The sentence “One avenue for future work is to consider what happens when we are allowed to rotate C by any angle.” follows the recap of the triangle half-turn bound in §8, printed p. 21 of arXiv:2611.08835v1."
+        },
+        "dependencies": "The target uses Mathlib's complex rotations, convex hull and real affine collinearity. The fixed TrureTuring declaration compiles separately and applies directly to the frozen target.",
+        "domains": "The complex plane represents the real plane. The sample size ranges over natural numbers at least two, indices range over Fin n and rotation parameters range over the unit circle.",
+        "evidence": {
+          "audit_sha256": "4b857d3e464f1dc5256c98216517b44faf6b34f5f7d23f0bc5e17181e60f3232",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3a697b31600f8e4ea60dc7a3b0d953234e73bfa622cb79a005e13f484b7366b7"
+        },
+        "nonvacuity": "The vertices 0, 1 and I are noncollinear. The proof constructs samples on a shallow parabola for every allowed size and places a positive-scale copy for every pair.",
+        "preparer": "site-publication-2647b20e1a877fdc7de39d9af3957fb105c6cc59",
+        "reviewer": "site-review-GcYzaVOflodQEmr1yVPijr4UY-CIc7rNUct4hYD9TEk",
+        "source_sha256": "1f736dab61709fae717befc1c327b44baa74053f1a12d7a91e2ea8ca81b5109e",
+        "target_digest": "f69a615f1f5c7fd674d51d0b4238ef2fa214c53b51e3ad78eb4841de572f750c"
+      },
       "source": {
         "authors": [
           "Prosenjit Bose",
@@ -36,7 +60,7 @@
         "revision": "2647b20e1a877fdc7de39d9af3957fb105c6cc59",
         "sha256": "1f736dab61709fae717befc1c327b44baa74053f1a12d7a91e2ea8ca81b5109e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f69a615f1f5c7fd674d51d0b4238ef2fa214c53b51e3ad78eb4841de572f750c"
     }
   }

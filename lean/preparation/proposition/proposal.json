@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The triangle is the closed convex hull of three noncollinear vertices.",
+      "id": "triangle-domain",
+      "lean_fragment": "∀ (x y z : ℂ), ¬ Collinear ℝ ({x, y, z} : Set ℂ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sample $P$ is fixed before the pair is chosen.",
+      "id": "one-sample",
+      "lean_fragment": "∀ (n : ℕ), 2 ≤ n →\n      ∃ p : Fin n → ℂ, Function.Injective p ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "No three distinct points of $P$ are collinear",
+      "id": "noncollinear-triples",
+      "lean_fragment": "(∀ i j k : Fin n, i ≠ j → i ≠ k → j ≠ k →\n          ¬ Collinear ℝ ({p i, p j, p k} : Set ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "no line through two distinct points of $P$ is parallel to an edge of the original $T$.",
+      "id": "original-edge-directions",
+      "lean_fragment": "(∀ i j : Fin n, i ≠ j → ∀ d ∈ ({y - x, z - y, x - z} : Set ℂ),\n          ∀ r : ℝ, p j - p i ≠ r • d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a scale $\\lambda>0$, a rotation $R\\in SO(2)$, and a translation vector $t\\in\\mathbb R^2$",
+      "id": "direct-similarities",
+      "lean_fragment": "∃ (scale : ℝ) (turn : Circle) (offset : ℂ), 0 < scale ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P\\cap(\\lambda RT+t)=\\{p,q\\}?",
+      "id": "exact-pair-intersection",
+      "lean_fragment": "Set.range p ∩\n              ((fun w : ℂ => rotation turn (scale • w) + offset) ''\n                convexHull ℝ ({x, y, z} : Set ℂ)) = {p i, p j}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2647b20e1a877fdc7de39d9af3957fb105c6cc59",
+  "reading": {
+    "en": {
+      "contribution": "For each nondegenerate triangle and each sample size, the target asks for one general-position sample on which every pair admits a direct similarity copy containing exactly that pair. The pinned TrureTuring theorem proves this, so the sharp universal guarantee is zero.",
+      "credit": "Prosenjit Bose, Bobby Miraftab and Tyler Tuttle pose the arbitrary-rotation direction in arXiv:2611.08835v1, §8, printed p. 21, dated 6 November 2026. The later triangle construction and Lean proof are credited to the TrureTuring contributors.",
+      "motivation": "Theorem 15 gives an asymptotically positive additional-point guarantee for a triangle in its original and half-turn orientations. Section 8 asks what happens when any rotation is allowed.",
+      "statement": "Fix a nondegenerate filled triangle $T\\subset\\mathbb R^2$. Is the universal guarantee of additional sample points zero when copies of $T$ may be rotated by any angle?\n\nPrecisely, for every such $T$ and every integer $n\\ge 2$, does there exist one set $P\\subset\\mathbb R^2$ of exactly $n$ points satisfying the conditions below such that for every pair of distinct points $p,q\\in P$ there are a scale $\\lambda>0$, a rotation $R\\in SO(2)$, and a translation vector $t\\in\\mathbb R^2$ with\n$$\nP\\cap(\\lambda RT+t)=\\{p,q\\}?\n$$",
+      "title": "Triangle containment under arbitrary rotations (Bose–Miraftab–Tuttle, §8)"
+    },
+    "zh": {
+      "contribution": "对每个非退化三角形和每个样本大小，目标要求存在一个一般位置样本，其中每对点都有一个恰好包含这两点的保向相似像。TrureTuring 的固定 Lean 定理证明了这个命题，因此额外点数的最优普适保证为零。",
+      "credit": "Prosenjit Bose、Bobby Miraftab 与 Tyler Tuttle 在 2026 年 11 月 6 日的 arXiv:2611.08835v1 第 8 节（印刷第 21 页）提出任意旋转的问题。后续三角形构造及 Lean 证明归于 TrureTuring 贡献者。",
+      "motivation": "定理 15 允许使用原三角形与其半转像，得到额外点数的渐近正下界。第 8 节接着询问允许任意角度旋转时的情形。",
+      "statement": "固定一个非退化的实心三角形 $T\\subset\\mathbb R^2$。当 $T$ 的相似像可以旋转任意角度时，对额外样本点数的普适保证是否为零？\n\n确切地说，对每个这样的 $T$ 和每个整数 $n\\ge 2$，是否存在同一个恰有 $n$ 个点的集合 $P\\subset\\mathbb R^2$，满足下列条件，并且对于 $P$ 中任意两个不同的点 $p,q$，都有正尺度 $\\lambda>0$、旋转 $R\\in SO(2)$ 和平移向量 $t\\in\\mathbb R^2$，使得\n$$\nP\\cap(\\lambda RT+t)=\\{p,q\\}?\n$$",
+      "title": "允许任意旋转的三角形包含问题（Bose–Miraftab–Tuttle，第 8 节）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-044726-1E8F-BoseMiraftabTuttleTriangleArbitraryRotation",
+  "review_scope": {
+    "boundary_cases": "Size two is included, with one unordered pair and a vacuous triple condition. The real convex hull is closed, so all sample points on the boundary participate in the intersection.",
+    "correspondence": {
+      "conclusion": "For every triangle and allowed sample size there is one sample, and each distinct pair in that sample has an allowed copy whose intersection with the sample consists of exactly the two points.",
+      "correspondence": "The range of an injective Fin n map gives exactly n points. Real affine collinearity tests the distinct triples and exclusion of all real multiples removes parallel secants. A unit complex multiplier represents every planar rotation, and equality of sets implements exact containment over the filled hull.",
+      "definitions": "A filled triangle is the real convex hull of three noncollinear vertices. A copy is obtained by positive uniform scaling, a planar rotation and a translation.",
+      "hypotheses": "The manuscript makes the triangle specialization explicit. It requires at least two sample points, no collinear triple and no secant parallel to an edge of the original triangle, as in the edge-direction hypothesis of Theorem 15.",
+      "reviewer": "site-review-GcYzaVOflodQEmr1yVPijr4UY-CIc7rNUct4hYD9TEk",
+      "scope": "The explicit finite proposition specifies the triangle case of the qualitative direction in §8. The final paragraph separately raises convex-position and bichromatic variants. The cited Lean theorem settles the registered triangle case.",
+      "source_statement": "The sentence “One avenue for future work is to consider what happens when we are allowed to rotate C by any angle.” follows the recap of the triangle half-turn bound in §8, printed p. 21 of arXiv:2611.08835v1."
+    },
+    "dependencies": "The target uses Mathlib's complex rotations, convex hull and real affine collinearity. The fixed TrureTuring declaration compiles separately and applies directly to the frozen target.",
+    "domains": "The complex plane represents the real plane. The sample size ranges over natural numbers at least two, indices range over Fin n and rotation parameters range over the unit circle.",
+    "nonvacuity": "The vertices 0, 1 and I are noncollinear. The proof constructs samples on a shallow parabola for every allowed size and places a positive-scale copy for every pair.",
+    "preparer": "site-publication-2647b20e1a877fdc7de39d9af3957fb105c6cc59",
+    "reviewer": "site-review-GcYzaVOflodQEmr1yVPijr4UY-CIc7rNUct4hYD9TEk",
+    "source_sha256": "1f736dab61709fae717befc1c327b44baa74053f1a12d7a91e2ea8ca81b5109e",
+    "target_digest": "f69a615f1f5c7fd674d51d0b4238ef2fa214c53b51e3ad78eb4841de572f750c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Prosenjit Bose",
+      "Bobby Miraftab",
+      "Tyler Tuttle"
+    ],
+    "locator": "§8, p. 21, sentence “One avenue for future work is to consider what happens when we are allowed to rotate C by any angle.” Triangle case following the recap of Theorem 15.",
+    "path": "README.md",
+    "prior_credit": "Bose, Miraftab and Tuttle prove an asymptotic lower bound of (1/768 − o(1))n for the two allowed orientations in Theorem 15 and raise arbitrary rotations in §8. The TrureTuring theorem cited here constructs a single shallow-parabola sample for each fixed triangle and size. Its exact pair intersections answer the triangle case.",
+    "revision": "2647b20e1a877fdc7de39d9af3957fb105c6cc59",
+    "sha256": "1f736dab61709fae717befc1c327b44baa74053f1a12d7a91e2ea8ca81b5109e"
+  },
+  "source_digest": "1f736dab61709fae717befc1c327b44baa74053f1a12d7a91e2ea8ca81b5109e",
+  "sources": {
+    "README.md": {
+      "sha256": "1f736dab61709fae717befc1c327b44baa74053f1a12d7a91e2ea8ca81b5109e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Isometry\nimport Mathlib.Analysis.Convex.Hull\nimport Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional\n\n/-- Bose, Miraftab and Tuttle, arXiv:2611.08835v1, §8, the triangle case.\nOne sample of size `n` in general position admits a direct similarity of the\nfilled triangle that isolates each pair. Its secants avoid the original edges. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (x y z : ℂ), ¬ Collinear ℝ ({x, y, z} : Set ℂ) →\n    ∀ (n : ℕ), 2 ≤ n →\n      ∃ p : Fin n → ℂ, Function.Injective p ∧\n        (∀ i j k : Fin n, i ≠ j → i ≠ k → j ≠ k →\n          ¬ Collinear ℝ ({p i, p j, p k} : Set ℂ)) ∧\n        (∀ i j : Fin n, i ≠ j → ∀ d ∈ ({y - x, z - y, x - z} : Set ℂ),\n          ∀ r : ℝ, p j - p i ≠ r • d) ∧\n        (∀ i j : Fin n, i ≠ j →\n          ∃ (scale : ℝ) (turn : Circle) (offset : ℂ), 0 < scale ∧\n            Set.range p ∩\n              ((fun w : ℂ => rotation turn (scale • w) + offset) ''\n                convexHull ℝ ({x, y, z} : Set ℂ)) = {p i, p j})\n",
+    "state": "preparing",
+    "target_digest": "f69a615f1f5c7fd674d51d0b4238ef2fa214c53b51e3ad78eb4841de572f750c"
+  },
+  "target_id": "proposition"
+}
