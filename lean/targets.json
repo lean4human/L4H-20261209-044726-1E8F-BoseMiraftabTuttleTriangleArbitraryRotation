@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-044726-1E8F-BoseMiraftabTuttleTriangleArbitraryRotation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a nondegenerate filled triangle $T\\subset\\mathbb R^2$. Is the universal guarantee of additional sample points zero when copies of $T$ may be rotated by any angle?\n\nPrecisely, for every such $T$ and every integer $n\\ge 2$, does there exist one set $P\\subset\\mathbb R^2$ of exactly $n$ points satisfying the conditions below such that for every pair of distinct points $p,q\\in P$ there are a scale $\\lambda>0$, a rotation $R\\in SO(2)$, and a translation vector $t\\in\\mathbb R^2$ with\n$$\nP\\cap(\\lambda RT+t)=\\{p,q\\}?\n$$",
+          "title": "Triangle containment under arbitrary rotations (Bose–Miraftab–Tuttle, §8)",
+          "value": "The question determines the sharp worst-case number of additional sample points forced by a pair when a fixed triangular shape can have any orientation."
+        },
+        "zh": {
+          "statement": "固定一个非退化的实心三角形 $T\\subset\\mathbb R^2$。当 $T$ 的相似像可以旋转任意角度时，对额外样本点数的普适保证是否为零？\n\n确切地说，对每个这样的 $T$ 和每个整数 $n\\ge 2$，是否存在同一个恰有 $n$ 个点的集合 $P\\subset\\mathbb R^2$，满足下列条件，并且对于 $P$ 中任意两个不同的点 $p,q$，都有正尺度 $\\lambda>0$、旋转 $R\\in SO(2)$ 和平移向量 $t\\in\\mathbb R^2$，使得\n$$\nP\\cap(\\lambda RT+t)=\\{p,q\\}?\n$$",
+          "title": "允许任意旋转的三角形包含问题（Bose–Miraftab–Tuttle，第 8 节）",
+          "value": "本题确定固定三角形可取任意朝向时，最坏情形中选取一个点对所能保证包含的额外样本点数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Prosenjit Bose",
+          "Bobby Miraftab",
+          "Tyler Tuttle"
+        ],
+        "locator": "§8, p. 21, sentence “One avenue for future work is to consider what happens when we are allowed to rotate C by any angle.” Triangle case following the recap of Theorem 15.",
+        "path": "README.md",
+        "prior_credit": "Bose, Miraftab and Tuttle prove an asymptotic lower bound of (1/768 − o(1))n for the two allowed orientations in Theorem 15 and raise arbitrary rotations in §8. The TrureTuring theorem cited here constructs a single shallow-parabola sample for each fixed triangle and size. Its exact pair intersections answer the triangle case.",
+        "revision": "2647b20e1a877fdc7de39d9af3957fb105c6cc59",
+        "sha256": "1f736dab61709fae717befc1c327b44baa74053f1a12d7a91e2ea8ca81b5109e"
+      },
+      "state": "preparing",
+      "target_digest": "f69a615f1f5c7fd674d51d0b4238ef2fa214c53b51e3ad78eb4841de572f750c"
+    }
+  }
 }
